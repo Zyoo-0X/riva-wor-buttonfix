@@ -1,0 +1,40 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider=%M%
+CatalogFile=RivaButtons.cat
+DriverVer=06/01/2021,0.2.0.0
+PnpLockdown=1
+[DestinationDirs]
+DefaultDestDir=13
+[SourceDisksNames]
+1=%M%
+[SourceDisksFiles]
+RivaButtons.sys=1
+[Manufacturer]
+%M%=Std,NTARM64
+[Std.NTARM64]
+%D%=Gt,ACPI\RIVA0001
+[Gt.NT]
+CopyFiles=Files
+[Files]
+RivaButtons.sys
+[Gt.NT.HW]
+AddReg=Filter
+[Filter]
+HKR,,"LowerFilters",0x00010000,"vhf"
+[Gt.NT.Services]
+AddService=RivaButtons,2,Svc
+[Svc]
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\RivaButtons.sys
+[Gt.NT.Wdf]
+KmdfService=RivaButtons,Wdf
+[Wdf]
+KmdfLibraryVersion=1.15
+[Strings]
+M="Riva Experimental"
+D="Xiaomi Redmi 5A Hardware Buttons (Power/Vol+/Vol-)"
