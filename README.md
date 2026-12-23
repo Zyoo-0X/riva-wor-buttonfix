@@ -4,7 +4,11 @@ Experimental driver for the hardware buttons (Power, Volume Up, Volume Down) of 
 
 > **For the Redmi 5A only. Do not use it on any other device.**
 >
-> **Status (v0.2.0):** the package builds and installs offline on one Redmi 5A, but **working buttons are not confirmed yet**.
+> **Status (v0.2.0):** reported working on one Redmi 5A.
+
+## Try the other driver first
+
+Install the `RivaButtons` driver from the standard Riva driver package first. **Only use this driver if that one gives an error**, for example `KMODE_EXCEPTION_NOT_HANDLED`. Remove the other driver before installing this one (step 4), because both use the same device and file name.
 
 ## Warnings
 
